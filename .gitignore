@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+scenes/*
+!scenes/real/
+checkpoints/*
+!checkpoints/lora-0750.safetensors
+!checkpoints/loss.csv
+weights/
+results/*/*/*.png
+!results/real/lora-0750/*.png
+results/selection/*/val/*/*.png
