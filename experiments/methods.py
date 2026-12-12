@@ -10,7 +10,8 @@ from studio import cache, root
 sys.path.insert(0, str(root.parent/'src'))
 from shadows import bounds, direction, ellipse, read_scene
 
-methods = ['ellipse', 'projection', 'lora', 'matte', 'unet', 'ddim', 'ddim-mean']
+methods = ['ellipse', 'projection', 'lora', 'matte', 'unet', 'ddim', 'ddim-mean',
+           'edge', 'flat-ddim']
 
 
 def projection(image, mask):
@@ -53,6 +54,10 @@ def predictor(method, model_dir, device):
         return lambda im, mask, seed: ellipse(im,mask)
     if method == 'projection':
         return lambda im, mask, seed: projection(im,mask)
+    if method in ('edge', 'flat-ddim'):
+        import contact
+        return contact.predictor(method, device, folder=root, steps=4, count=4,
+                                 paired=True, temperature=.55)
     if method in ('unet-old','unet','ddim-old','ddim','ddim-mean'):
         weights = {'unet-old': cache/'old'/'shadow-1200.safetensors',
                    'unet': root/'shadow.safetensors',
@@ -91,11 +96,15 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser()
     parser.add_argument('folder', type=Path)
-    parser.add_argument('--method', choices=methods, default='ddim-mean')
+    parser.add_argument('--method', choices=methods, default='flat-ddim')
+    parser.add_argument('--light', choices=['left','right','product'],
+                        help='Для edge и flat-ddim можно указать сторону света или оценить её по товару')
     parser.add_argument('--seed', type=int, default=2026)
     parser.add_argument('--model', type=Path)
     parser.add_argument('--out', type=Path, default=cache/'result.png')
     args = parser.parse_args()
+    if args.light and args.method not in ('flat-ddim','edge'):
+        parser.error('Для выбора стороны света задай --method edge или flat-ddim')
     image, mask = read_scene(args.folder)
     if image.shape[:2] != (512,512) or mask.shape != (512,512) or not mask.any():
         parser.error('Нужны input.png и непустая mask.png размером 512 × 512')
@@ -103,7 +112,8 @@ if __name__ == '__main__':
     if args.method in ('lora','matte') and device == 'cpu':
         parser.error('Для Stable Diffusion нужна CUDA')
     run = predictor(args.method, args.model, device)
-    result = run(image, mask, args.seed)
+    options = {'light':args.light} if args.light else {}
+    result = run(image, mask, args.seed, **options)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(result).save(args.out)
     print(args.out)

@@ -52,6 +52,8 @@ def label(split, number, info):
         return photos[number//10], variant, 'Фото'
     if split == 'real':
         return packages[number//2], f'Ракурс {number%2+1}', 'Фото'
+    if split == 'desk-test':
+        return info['name'], f"Ракурс {info['view']+1}", 'На столе'
     if split == 'scans-test':
         item = number//10
         idx = item//16 * 4 + item%16-12
@@ -64,19 +66,21 @@ def prepare(split, path, scores):
     info = json.loads((path/'scene.json').read_text())
     name, view, group = label(split, int(path.name), info)
     source = Image.open(path/'input.png').convert('RGB')
+    y,x = np.where(np.asarray(Image.open(path/'mask.png').convert('L')) > 127)
+    focus = [int((x.min()+x.max())//2), int(y.max())]
     before = np.asarray(source,dtype='float32').sum(2)
     base = cache/'predictions'/split
     layers = {key:layer(before,base/key/(path.name+'.png')) for key in methods}
     if (path/'target.png').exists():
         layers['target'] = layer(before,path/'target.png')
-    return dict(name=name, view=view, group=group, id=split+'/'+path.name,
+    return dict(name=name, view=view, group=group, id=split+'/'+path.name, focus=focus,
                 image=encode(source,quality=94,method=3), layers=layers,
                 scores=scores.get(path.name,{}), source=info.get('id',info.get('object','')))
 
 
 def rows(split):
     scores = {}
-    if split in ('test','scans-test'):
+    if split in ('test','scans-test','desk-test'):
         for method in methods:
             with (root/'metrics'/split/(method+'.csv')).open() as f:
                 for row in csv.DictReader(f):
@@ -89,7 +93,8 @@ def rows(split):
 
 if __name__ == '__main__':
     data = []
-    for split, expected in [('photos',72),('rooms',48),('real',12),('scans-test',96),('test',100)]:
+    for split, expected in [('photos',72),('rooms',48),('real',12),('scans-test',96),
+                            ('test',100),('desk-test',48)]:
         batch = rows(split)
         if len(batch) != expected:
             raise ValueError(f'{split} — ожидалось {expected}, есть {len(batch)}')

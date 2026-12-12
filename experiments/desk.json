@@ -1,0 +1,131 @@
+[
+  {
+    "id": "Razer_BlackWidow_Ultimate_2014_Mechanical_Gaming_Keyboard",
+    "name": "Клавиатура Ultimate",
+    "split": "val",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Ubisoft_RockSmith_Real_Tone_Cable_Xbox_360",
+    "name": "Кабель",
+    "split": "val",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Seagate_1TB_Wireless_Plus_mobile_device_storage",
+    "name": "Накопитель Wireless",
+    "lie": "y",
+    "split": "val",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Asus_80211ac_DualBand_Gigabit_Wireless_Router_RTAC68R",
+    "name": "ASUS",
+    "split": "val",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Threshold_Bamboo_Ceramic_Soap_Dish",
+    "name": "Мыльница",
+    "split": "val",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Room_Essentials_Mug_White_Yellow",
+    "name": "Кружка",
+    "split": "val",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "HP_1800_Tablet_8GB_7",
+    "name": "Планшет HP",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Kingston_DT4000MR_G2_Management_Ready_USB_64GB",
+    "name": "Флешка Kingston",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Razer_Blackwidow_Tournament_Edition_Keyboard",
+    "name": "Клавиатура Razer",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Seagate_1TB_Backup_Plus_portable_drive_Blue",
+    "name": "Диск Seagate",
+    "lie": "y",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "GoPro_HERO3_Composite_Cable",
+    "name": "Кабель GoPro",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Razer_Goliathus_Control_Edition_Small_Soft_Gaming_Mouse_Mat",
+    "name": "Коврик для мыши",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "low"
+  },
+  {
+    "id": "Razer_Abyssus_Ambidextrous_Gaming_Mouse",
+    "name": "Мышь Razer",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Razer_Kraken_71_Chroma_headset_Full_size_Black",
+    "name": "Наушники Kraken",
+    "lie": "x",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Travel_Mate_P_series_Notebook",
+    "name": "Ноутбук",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Black_and_Decker_PBJ2000_FusionBlade_Blender_Jars",
+    "name": "Чаши блендера",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Netgear_N750_Wireless_Dual_Band_Gigabit_Router",
+    "name": "Netgear",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  },
+  {
+    "id": "Seagate_3TB_Central_shared_storage",
+    "name": "Seagate Central",
+    "split": "test",
+    "license": "CC BY-SA 4.0",
+    "group": "other"
+  }
+]

@@ -19,6 +19,8 @@ folders = {
     'real': root.parent/'scenes/real',
     'scans-val': cache/'scans/val',
     'scans-test': cache/'scans/test',
+    'desk-val': cache/'desk/val',
+    'desk-test': cache/'desk/test',
     'photos': cache/'photos',
     'rooms': cache/'rooms',
 }

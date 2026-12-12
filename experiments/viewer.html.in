@@ -26,13 +26,14 @@ header{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:12p
 nav button,#mode,#swap,select{border-color:var(--line);background:#fff}
 nav button,#swap{font-size:19px;line-height:24px;padding:5px 11px}
 nav span{min-width:70px;text-align:center;color:var(--faint);font-size:14px}
-#mode{font-size:14px}
-#mode[aria-pressed=true]{background:var(--teal)}
+#mode,#zoom{font-size:14px}
+#mode[aria-pressed=true],#zoom[aria-pressed=true]{background:var(--teal)}
 .controls{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin:12px 0 9px}
 select{font-weight:550;padding:9px 10px;width:100%;text-overflow:ellipsis}
 .images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .frame{aspect-ratio:1;position:relative;overflow:hidden;border-radius:11px;background:white;isolation:isolate}
-.frame img{width:100%;display:block;position:absolute;inset:0;pointer-events:none}
+.frame img{width:100%;display:block;position:absolute;inset:0;pointer-events:none;transform-origin:0 0}
+.zoomed .frame img{transform:translate(var(--dx),var(--dy)) scale(1.9)}
 .frame .mask{mix-blend-mode:multiply}
 img[hidden],.images:not(.slide) .slider,.images:not(.slide) .handle{display:none}
 .slide{display:block;width:min(100%,max(465px,59vh),620px);position:relative;margin:auto;--x:50%;border-radius:11px;overflow:hidden}
@@ -61,10 +62,10 @@ details p{max-width:780px;margin:7px 0}
   button,#views button{padding:6px 7px}
   #views{order:3;flex:0 0 100%;margin-top:5px;font-size:12px}
   #views button{padding:5px}
-  #groups{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+  #groups{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
   .controls,.images{gap:5px}
   .controls{margin-top:8px}
-  select,#stats,#mode{font-size:12px;padding:8px 4px}
+  select,#stats,#mode,#zoom{font-size:12px;padding:8px 4px}
   #stats{justify-content:space-between}
   nav span{min-width:52px;font-size:12px}
   nav button,#swap{padding:4px 7px}
@@ -81,6 +82,7 @@ details p{max-width:780px;margin:7px 0}
   <nav aria-label="Кадры">
     <button id="prev" aria-label="Назад">←</button><span id="position"></span><button id="next" aria-label="Вперёд">→</button>
     <button id="mode" aria-pressed="false">Шторка</button>
+    <button id="zoom" aria-pressed="false">У основания</button>
   </nav>
 </div>
 <div class="controls">
@@ -102,10 +104,11 @@ details p{max-width:780px;margin:7px 0}
 </footer>
 <details>
   <summary>Как устроено сравнение</summary>
-  <p>Выбери товар и фон, затем два метода. «Шторка» накладывает результаты друг на друга. Потяни разделитель, чтобы увидеть разницу у основания предмета.</p>
+  <p>Выбери товар, фон и два метода. «Шторка» накладывает результаты друг на друга. Потяни разделитель, чтобы увидеть разницу. Кнопка «У основания» приближает нижний край предмета на обоих кадрах.</p>
   <p>На фотографиях товаров и техники заменён фон, поэтому оценка визуальная. Для сканов и студийных сцен есть эталонная тень из Blender. Меньший LPIPS означает большее сходство с эталоном в области под товаром. IoU показывает, насколько совпали области затемнения сильнее 5%. Чем ближе к единице, тем лучше.</p>
   <p>Фотографии техники — <a href="https://commons.wikimedia.org/wiki/User:Evan-Amos">Evan-Amos</a>, Wikimedia Commons, общественное достояние. У предметов изменены размер и фон, добавлена тень.</p>
-  <p>U-Net предсказывает плотность тени за один проход. Компактная диффузионная модель восстанавливает её из шума за восемь шагов DDIM. В режиме «DDIM × 4» усредняются четыре карты с разным начальным шумом. Обе версии LoRA обучены на базе Stable Diffusion 1.5 Inpainting.</p>
+  <p>U-Net предсказывает плотность тени за один проход. Первая диффузионная модель делает восемь шагов DDIM. В варианте «DDIM × 4» усредняются четыре карты тени. Обе версии LoRA обучены на базе Stable Diffusion 1.5 Inpainting.</p>
+  <p>В «U-Net · контур» и «DDIM · 4 шага» модель учится точнее передавать тень вплотную к товару. Для новой диффузии добавили 160 примеров тонких предметов. Усредняются четыре карты тени, каждая получается за четыре шага из двух пар противоположных шумов.</p>
   <p>Для галереи исходники сжаты в WebP. Поверх накладывается карта затемнения, извлечённая из результата каждого метода. Метрики посчитаны по исходным PNG. Все примеры доступны без интернета.</p>
   <p>Фото — <a href="https://ycb-benchmarks.s3.amazonaws.com/index.html">YCB Object and Model Set</a>, B. Calli и соавторы, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Сканы — <a href="https://research.google/pubs/google-scanned-objects-a-high-quality-dataset-of-3d-scanned-household-items/">Google Scanned Objects</a>, Google LLC, L. Downs и соавторы. Рендеры сканов с новым освещением, фоном и тенями доступны на условиях <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Текстуры и панорамы — <a href="https://polyhaven.com/">Poly Haven</a>, CC0.</p>
 </details>
@@ -115,7 +118,8 @@ details p{max-width:780px;margin:7px 0}
 const byId = id => document.getElementById(id)
 const data = JSON.parse(byId('data').textContent)
 const titles = {
-  input:'Без тени', ellipse:'Размытый эллипс', projection:'Проекция силуэта',
+  input:'Без тени', 'flat-ddim':'DDIM · 4 шага', edge:'U-Net · контур',
+  ellipse:'Размытый эллипс', projection:'Проекция силуэта',
   lora:'Исходная LoRA', matte:'LoRA по силуэту', unet:'U-Net',
   ddim:'Диффузия · DDIM', 'ddim-mean':'Диффузия · DDIM × 4', target:'Эталон Blender'
 }
@@ -192,9 +196,13 @@ function group(name, selected) {
 
 function select(scene) {
   item = scene
+  const stage = byId('stage')
+  const offset = (p,center) => -100*Math.max(0,Math.min(.9,1.9*p/512-center))+'%'
+  stage.style.setProperty('--dx',offset(item.focus[0],.5))
+  stage.style.setProperty('--dy',offset(item.focus[1],.68))
   byId('item').textContent = item.name
   byId('position').textContent = (rows.indexOf(item)+1)+' / '+rows.length
-  const credit = {'Фото':'YCB', 'Техника':'Evan-Amos', '3D-сканы':'Google Scanned Objects', 'Студия':'Blender'}
+  const credit = {'Фото':'YCB', 'Техника':'Evan-Amos', '3D-сканы':'Google Scanned Objects', 'Студия':'Blender', 'На столе':'Google Scanned Objects'}
   byId('source').textContent = item.id + ' · ' + credit[item.group]
   byId('source').title = item.source
   const views = byId('views')
@@ -211,7 +219,7 @@ function select(scene) {
     strip.scrollLeft += edge.left - bounds.left - (bounds.width - edge.width)/2
   }
   options(left,'input')
-  options(right,'ddim-mean')
+  options(right,'flat-ddim')
   show()
 }
 
@@ -229,6 +237,10 @@ byId('swap').onclick = () => {
 byId('mode').onclick = () => {
   const open = byId('stage').classList.toggle('slide')
   byId('mode').setAttribute('aria-pressed',open)
+}
+byId('zoom').onclick = () => {
+  const zoomed = byId('stage').classList.toggle('zoomed')
+  byId('zoom').setAttribute('aria-pressed',zoomed)
 }
 range.oninput = () => byId('stage').style.setProperty('--x',range.value + '%')
 document.addEventListener('keydown', e => {

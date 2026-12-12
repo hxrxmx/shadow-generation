@@ -7,7 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 
-from studio import cache, root, surfaces
+from studio import cache, root, surfaces, rooms
 
 
 def download(url):
@@ -55,11 +55,12 @@ def texture(key, panorama=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--textures-only',action='store_true')
+    parser.add_argument('--desk',action='store_true')
     args = parser.parse_args()
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(texture,surfaces))
-        from studio import rooms
         list(pool.map(lambda name: texture(name, panorama=True), rooms))
         if not args.textures_only:
-            items = json.loads((root/'objects.json').read_text())
+            source = 'desk.json' if args.desk else 'objects.json'
+            items = json.loads((root/source).read_text())
             list(pool.map(mesh, items))

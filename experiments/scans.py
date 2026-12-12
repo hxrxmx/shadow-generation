@@ -18,12 +18,16 @@ sys.path.insert(0, str(root.parent))
 from data.render import frame, light, material
 
 
-def import_scan(name, yaw):
+def import_scan(name, yaw, lie=None):
     path = cache / 'meshes' / name / 'visual_geometry.obj'
     bpy.ops.wm.obj_import(filepath=str(path), forward_axis='Y', up_axis='Z')
     obj = bpy.context.selected_objects[0]
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if lie:
+        # У части сканов диск стоит на ребре, а гарнитура подвешена за дужку.
+        obj.rotation_euler['xyz'.index(lie)] = math.pi/2
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
     obj.rotation_euler.z = yaw
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
 
@@ -75,7 +79,7 @@ def render(asset, idx, view, tmp, threads, gpu):
     ambient['Strength'].default_value = .72
 
     angle = rng.uniform(-.7, .7) + (view % 4)*math.pi/2
-    obj, (x, y, z) = import_scan(asset['id'], angle)
+    obj, (x, y, z) = import_scan(asset['id'], angle, asset.get('lie'))
     tilt = rng.uniform(.26, .53)
     if z.max() < .4:
         tilt += .16
@@ -127,7 +131,8 @@ def render(asset, idx, view, tmp, threads, gpu):
     shade = shade.clip(0,1)*rng.uniform(.30,.45)
 
     surface = (idx + 5*view + idx//16*3) % len(surfaces)
-    bg = backdrop(surface, side, 31*idx+view, wall=view%3 != 1)
+    wall = view%3 != 1 and not asset.get('desk')
+    bg = backdrop(surface, side, 31*idx+view, wall=wall)
     alpha = product[..., 3:]
     mask = alpha[..., 0] > .01
     clean = product[..., :3]*255*alpha + bg*(1-alpha)
@@ -143,18 +148,24 @@ def main():
     parser.add_argument('--ids', nargs='+', type=int)
     parser.add_argument('--threads', type=int, default=3)
     parser.add_argument('--gpu', action='store_true')
+    parser.add_argument('--desk', action='store_true')
     parser.add_argument('--views', type=int)
     parser.add_argument('--split', choices=['train','val','test'])
     args = parser.parse_args()
-    assets = json.loads((root/'objects.json').read_text())
+    source = 'desk.json' if args.desk else 'objects.json'
+    assets = json.loads((root/source).read_text())
     with tempfile.TemporaryDirectory() as tmp:
         for i in args.ids or range(len(assets)):
             item = assets[i]
+            if args.desk:
+                item['desk'] = True
+                i += 96
             if args.split and args.split != item['split']:
                 continue
             count = 6 if item['split']=='train' else 4
             for view in range(args.views or count):
-                folder = cache/'scans'/item['split']/f'{i*10 + view:04d}'
+                dataset = 'desk' if args.desk else 'scans'
+                folder = cache/dataset/item['split']/f'{i*10 + view:04d}'
                 if (folder/'scene.json').exists():
                     continue
                 image, mask, ref, info = render(item,i,view,Path(tmp),args.threads,args.gpu)

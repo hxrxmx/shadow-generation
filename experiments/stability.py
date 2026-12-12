@@ -24,7 +24,7 @@ if __name__ == '__main__':
     with (out/'stability.csv').open('w', newline='') as f:
         writer = csv.writer(f,lineterminator='\n')
         writer.writerow(['method','set','scene','pair_iou'])
-        for method in ('ddim', 'ddim-mean'):
+        for method in ('ddim', 'ddim-mean', 'flat-ddim'):
             predict = predictor(method, None, device)
             scores = []
             for split, pattern in [('real','*/input.png'), ('photos','*0/input.png')]:
