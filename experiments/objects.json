@@ -1,0 +1,578 @@
+[
+  {
+    "id": "HyperX_Cloud_II_Headset_Red",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Razer_Taipan_Black_Ambidextrous_Gaming_Mouse",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Razer_Taipan_White_Ambidextrous_Gaming_Mouse",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Kanex_MultiSync_Wireless_Keyboard",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Black_and_Decker_TR3500SD_2Slice_Toaster",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Black_Decker_Stainless_Steel_Toaster_4_Slice",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Black_Decker_CM2035B_12Cup_Thermal_Coffeemaker",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "BlueBlack_Nintendo_3DSXL",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Logitech_Ultimate_Ears_Boom_Wireless_Speaker_Night_Black",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Razer_BlackWidow_Stealth_2014_Keyboard_07VFzIVabgh",
+    "group": "tech",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Razer_Naga_MMO_Gaming_Mouse",
+    "group": "tech",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Aroma_Stainless_Steel_Milk_Frother_2_Cup",
+    "group": "tech",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Nikon_1_AW1_w11275mm_Lens_Silver",
+    "group": "tech",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JBL_Charge_Speaker_portable_wireless_wired_Green",
+    "group": "tech",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Razer_Kraken_Pro_headset_Full_size_Black",
+    "group": "tech",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Crosley_Alarm_Clock_Vintage_Metal",
+    "group": "tech",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Cole_Hardware_Bowl_Scirocco_YellowBlue",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Ecoforms_Cup_B4_SAN",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Down_To_Earth_Ceramic_Orchid_Pot_Asst_Blue",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Cole_Hardware_Electric_Pot_Cabana_55",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Ecoforms_Plant_Container_QP6CORAL",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Threshold_Bead_Cereal_Bowl_White",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Cole_Hardware_Mug_Classic_Blue",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Footed_Bowl_Sand",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Cole_Hardware_Butter_Dish_Square_Red",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Ecoforms_Plant_Container_Urn_55_Mocha",
+    "group": "home",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Bradshaw_International_11642_7_Qt_MP_Plastic_Bowl",
+    "group": "home",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Cole_Hardware_Flower_Pot_1025",
+    "group": "home",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "ACE_Coffee_Mug_Kristen_16_oz_cup",
+    "group": "home",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup",
+    "group": "home",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Central_Garden_Flower_Pot_Goo_425",
+    "group": "home",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Ecoforms_Pot_Nova_6_Turquoise",
+    "group": "home",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "5_HTP",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "AllergenFree_JarroDophilus",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Borage_GLA240Gamma_Tocopherol",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "JarroSil_Activated_Silicon",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Creatine_Monohydrate",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Folic_Acid",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "IsoRich_Soy",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Perricone_MD_Chia_Serum",
+    "group": "bottles",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "MK7",
+    "group": "bottles",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Twinlab_100_Whey_Protein_Fuel_Chocolate",
+    "group": "bottles",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Perricone_MD_Photo_Plasma",
+    "group": "bottles",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Inositol",
+    "group": "bottles",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Organic_Whey_Protein_Vanilla",
+    "group": "bottles",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz",
+    "group": "bottles",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "11pro_SL_TRX_FG",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "ASICS_GELBlur33_20_GS_BlackWhiteSafety_Orange",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Reebok_ALLYLYNN",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Mens_Billfish_Slip_On_in_Coffee_e8bPKE9Lfgo",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Chelsea_BlkHeelPMP_DwxLtZNxLZZ",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "UGG_Jena_Womens_Java_7",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Womens_Bluefish_2Eye_Boat_Shoe_in_Brown_Deerskin_JJ2pfEHTZG7",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "SAMOA",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "D_ROSE_ENGLEWOOD_II",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Reebok_DMX_MAX_MANIA_WD_D",
+    "group": "shoes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "ASICS_GELLinksmaster_WhiteRasberryGunmetal",
+    "group": "shoes",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Timberland_Mens_Classic_2Eye_Boat_Shoe",
+    "group": "shoes",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Reebok_PUMP_OMNI_LITE_HLS",
+    "group": "shoes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Timberland_Womens_Waterproof_Nellie_Chukka_Double",
+    "group": "shoes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "PureCadence_2_Color_HiRskRedNghtlfeSlvrBlckWht_Size_70",
+    "group": "shoes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Ghost_6_GTX_Color_AnthBlckSlvrFernSulphSprng_Size_80",
+    "group": "shoes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Canon_Pixma_Ink_Cartridge_251_M",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Hasbro_Dont_Wake_Daddy_Board_Game",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Little_Debbie_Cloud_Cakes_10_ct",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Nips_Hard_Candy_Rich_Creamy_Butter_Rum_4_oz_1133_g",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Philips_60ct_Warm_White_LED_Smooth_Mini_String_Lights",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "2_of_Jenga_Classic_Game",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Perricone_MD_The_Crease_Cure_Duo",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Black_Forest_Fruit_Snacks_28_Pack_Grape",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces",
+    "group": "boxes",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Asus_M5A99FX_PRO_R20_Motherboard_ATX_Socket_AM3",
+    "group": "boxes",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count",
+    "group": "boxes",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Nescafe_Momento_Mocha_Specialty_Coffee_Mix_8_ct",
+    "group": "boxes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Brother_Ink_Cartridge_Magenta_LC75M",
+    "group": "boxes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK",
+    "group": "boxes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Little_Debbie_Chocolate_Cupcakes_8_ct",
+    "group": "boxes",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Big_Dot_Aqua_Pencil_Case",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Digital_Camo_Double_Decker_Lunch_Bag",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Horse_Dreams_Pencil_Case",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Birdie_Lunch_Box",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Butterfly_Garden_Munch_n_Lunch_Bag",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Dinosaur_Land_Munch_n_Lunch",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Game_On_Pack_n_Snack",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Trains_Planes_Trucks_Bogo_Backpack",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Paisley_Pencil_Case",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Paul_Frank_Dot_Lunch_Box",
+    "group": "bags",
+    "split": "train",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Pinwheel_Pencil_Case",
+    "group": "bags",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Birdie_Sidekick_Backpack",
+    "group": "bags",
+    "split": "val",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Jansport_School_Backpack_Blue_Streak",
+    "group": "bags",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Dinosaur_Land_Lunch_Box",
+    "group": "bags",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "Olive_Kids_Mermaids_Pack_n_Snack_Backpack",
+    "group": "bags",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "US_Army_Stash_Lunch_Bag",
+    "group": "bags",
+    "split": "test",
+    "license": "CC BY-SA 4.0"
+  }
+]

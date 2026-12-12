@@ -1,0 +1,13 @@
+scene,object,group,surface,lpips,iou,seconds
+0000,003_cracker_box,photo,studio,,,0.0350461108610034
+0001,003_cracker_box,photo,studio,,,0.03377801598981023
+0002,004_sugar_box,photo,studio,,,0.035187977366149426
+0003,004_sugar_box,photo,studio,,,0.03870151424780488
+0004,006_mustard_bottle,photo,studio,,,0.03328334726393223
+0005,006_mustard_bottle,photo,studio,,,0.03346659988164902
+0006,008_pudding_box,photo,studio,,,0.03443555301055312
+0007,008_pudding_box,photo,studio,,,0.03452966921031475
+0008,009_gelatin_box,photo,studio,,,0.032213605009019375
+0009,009_gelatin_box,photo,studio,,,0.02963639795780182
+0010,021_bleach_cleanser,photo,studio,,,0.02857539290562272
+0011,021_bleach_cleanser,photo,studio,,,0.02760491892695427

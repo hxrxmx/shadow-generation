@@ -11,3 +11,4 @@ weights/
 results/*/*/*.png
 !results/real/lora-0750/*.png
 results/selection/*/val/*/*.png
+experiments/cache/
